@@ -1,0 +1,194 @@
+/* ─────────────────────────────────────────
+   pages/History/HistoryPage.css
+   ───────────────────────────────────────── */
+
+.hist-page { max-width: 900px; }
+
+/* ── Header ── */
+.hist-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.hist-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.hist-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(244,63,94,.1);
+  border: 1px solid rgba(244,63,94,.25);
+  color: var(--danger);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration);
+}
+.hist-clear-btn:hover { background: rgba(244,63,94,.18); }
+
+/* ── Filter ── */
+.hist-filter-wrap {
+  position: relative;
+  margin-bottom: 18px;
+  max-width: 400px;
+}
+
+.hist-filter-ico {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.hist-filter-input {
+  width: 100%;
+  padding: 10px 36px 10px 37px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--duration), box-shadow var(--duration);
+}
+.hist-filter-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,229,176,.07);
+}
+.hist-filter-input::placeholder { color: var(--text3); }
+
+.hist-filter-clear {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: color var(--duration);
+}
+.hist-filter-clear:hover { color: var(--text); }
+
+/* ── List ── */
+.hist-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+/* ── Item ── */
+.hist-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration) var(--ease),
+              transform      var(--duration) var(--ease);
+}
+.hist-item:hover {
+  border-color: var(--border2);
+  transform: translateX(3px);
+}
+
+/* icon */
+.hist-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(0,229,176,.1);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* info */
+.hist-info { flex: 1; min-width: 0; }
+.hist-med  { font-weight: 600; font-size: 0.92rem; margin-bottom: 3px; }
+.hist-loc  {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text2);
+  font-size: 0.8rem;
+}
+.hist-loc i { color: var(--accent2); font-size: 0.7rem; }
+
+/* meta */
+.hist-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.hist-ts { color: var(--text3); font-size: 0.71rem; white-space: nowrap; }
+
+/* re-search */
+.hist-redo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), #00c99a);
+  color: #080c14;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration);
+  white-space: nowrap;
+}
+.hist-redo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,229,176,.3);
+}
+
+/* goto button in empty state */
+.hist-goto-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #00c99a);
+  color: #080c14;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration);
+}
+.hist-goto-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,229,176,.3);
+}
+
+@media (max-width: 600px) {
+  .hist-item { flex-wrap: wrap; }
+  .hist-redo-btn span { display: none; }
+}

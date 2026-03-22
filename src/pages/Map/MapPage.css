@@ -1,0 +1,188 @@
+/* ─────────────────────────────────────────
+   pages/Map/MapPage.css
+   ───────────────────────────────────────── */
+
+.map-page { max-width: 1300px; }
+
+/* ── Filter bar ── */
+.mp-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mp-input-wrap { position: relative; flex: 1; min-width: 180px; max-width: 280px; }
+.mp-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+.mp-input {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color var(--duration);
+}
+.mp-input:focus { border-color: var(--accent); }
+.mp-input::placeholder { color: var(--text3); }
+
+.mp-select {
+  padding-left: 12px;
+  max-width: 170px;
+  cursor: pointer;
+  appearance: none;
+  flex: none;
+}
+
+.mp-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  background: var(--card2);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration);
+  white-space: nowrap;
+}
+.mp-reset-btn:hover { color: var(--text); background: var(--bg3); }
+
+/* ── Legend ── */
+.mp-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+.mp-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text2);
+}
+.mp-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ── Leaflet map container ── */
+.mp-map-wrap {
+  height: 480px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.mp-leaflet { height: 100%; width: 100%; }
+
+/* ── List below map ── */
+.mp-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mp-list-header h3 { font-size: 1rem; display: flex; align-items: center; }
+.mp-count { color: var(--text2); font-size: 0.82rem; }
+
+/* ── Shop card grid ── */
+.mp-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 11px;
+}
+
+.mp-shop-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--duration) var(--ease);
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+}
+.mp-shop-card:hover {
+  border-color: rgba(0,229,176,.28);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+.mp-shop-card.active {
+  border-color: var(--accent);
+  background: rgba(0,229,176,.04);
+}
+
+.mp-shop-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.mp-shop-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.mp-shop-meta span {
+  color: var(--text2);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.mp-shop-meta i { color: var(--accent); font-size: 0.68rem; }
+.mp-shop-meds {
+  font-size: 0.7rem;
+  color: var(--text3);
+  line-height: 1.5;
+}
+
+/* ── Leaflet dark theme overrides ── */
+.mp-leaflet .leaflet-tile {
+  filter: brightness(0.68) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+.mp-leaflet .leaflet-container { background: #111; }
+.mp-leaflet .leaflet-control-zoom a {
+  background: var(--card2) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--card2) !important;
+  border: 1px solid var(--border2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.5) !important;
+  color: var(--text) !important;
+}
+.leaflet-popup-tip { background: var(--card2) !important; }
+.leaflet-popup-content {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.85rem !important;
+  color: var(--text) !important;
+  margin: 14px !important;
+}

@@ -1,0 +1,33 @@
+/* ─────────────────────────────────────────
+   components/MedicineChip/MedicineChip.css
+   ───────────────────────────────────────── */
+
+.med-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+  white-space: nowrap;
+}
+
+.med-chip i { color: var(--accent); font-size: 0.72rem; }
+
+.med-chip:hover {
+  border-color: rgba(0, 229, 176, 0.3);
+  color: var(--text);
+}
+
+.med-chip-selected {
+  background: rgba(0, 229, 176, 0.1);
+  border-color: rgba(0, 229, 176, 0.4);
+  color: var(--accent);
+}

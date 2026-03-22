@@ -1,0 +1,13 @@
+/* ─────────────────────────────────────────
+   components/StarRating/StarRating.css
+   ───────────────────────────────────────── */
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-full, .star-half { color: #f59e0b; font-size: 0.72rem; }
+.star-empty            { color: var(--text3); font-size: 0.72rem; }
+.star-value            { color: var(--text2); font-size: 0.75rem; margin-left: 4px; }

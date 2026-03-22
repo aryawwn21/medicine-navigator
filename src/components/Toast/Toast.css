@@ -1,0 +1,33 @@
+/* ─────────────────────────────────────────
+   components/Toast/Toast.css
+   ───────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  min-width: 260px;
+  max-width: 360px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  animation: slideUp 0.3s var(--ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.toast-success { background: rgba(0, 229, 176, 0.1);  border: 1px solid rgba(0, 229, 176, 0.28); }
+.toast-error   { background: rgba(244, 63, 94, 0.1);  border: 1px solid rgba(244, 63, 94, 0.28); }
+.toast-info    { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.28); }
+.toast-warning { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.28); }
+
+.toast-icon { font-size: 1rem; flex-shrink: 0; }
+.toast-msg  { font-size: 0.88rem; font-weight: 500; color: var(--text); }

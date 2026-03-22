@@ -1,0 +1,203 @@
+/* ─────────────────────────────────────────
+   components/Sidebar/Sidebar.css
+   ───────────────────────────────────────── */
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 200;
+}
+
+.sidebar.closed {
+  width: 62px;
+}
+
+/* ── Logo ── */
+.sb-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--border);
+  min-height: var(--nav-h);
+  flex-shrink: 0;
+}
+
+.sb-logo-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: #080c14;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 229, 176, 0.25);
+}
+
+.sb-logo-text {
+  display: flex;
+  gap: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.sb-primary { color: var(--text); }
+.sb-accent  { color: var(--accent); }
+.sb-pro     { color: var(--text2); font-size: 0.75rem; align-self: flex-end; margin-left: 2px; margin-bottom: 2px; }
+
+/* ── Section label ── */
+.sb-section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  padding: 14px 18px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Nav ── */
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ── Nav button ── */
+.sb-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 11px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--duration), color var(--duration);
+  text-align: left;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+}
+
+.sb-btn-icon {
+  font-size: 0.93rem;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sb-btn-label { flex: 1; }
+
+.sb-btn:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.sb-btn.active {
+  background: rgba(0, 229, 176, 0.09);
+  color: var(--accent);
+}
+
+.sb-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+/* ── Badge ── */
+.sb-badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: #080c14;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+/* ── Footer ── */
+.sb-footer {
+  border-top: 1px solid var(--border);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sb-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 11px;
+}
+
+.sb-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.sb-user-info { overflow: hidden; }
+
+.sb-username {
+  font-weight: 600;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  color: var(--text);
+}
+
+.sb-role {
+  font-size: 0.71rem;
+  color: var(--accent);
+}
+
+/* ── Logout ── */
+.sb-logout {
+  color: var(--danger) !important;
+}
+
+.sb-logout:hover {
+  background: rgba(244, 63, 94, 0.1) !important;
+}

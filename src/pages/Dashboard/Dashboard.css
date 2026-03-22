@@ -1,0 +1,250 @@
+/* ─────────────────────────────────────────
+   pages/Dashboard/Dashboard.css
+   ───────────────────────────────────────── */
+
+.dashboard { max-width: 1300px; }
+
+/* ── Hero ── */
+.dash-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(130deg, rgba(0,229,176,.07), rgba(59,130,246,.05));
+  border: 1px solid rgba(0,229,176,.13);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  margin-bottom: 24px;
+}
+
+.dash-greeting {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.dash-greeting span { color: var(--accent); }
+.dash-subtext { color: var(--text2); font-size: 0.9rem; }
+
+.dash-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), #00c99a);
+  color: #080c14;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+.dash-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0,229,176,.32);
+}
+
+/* ── Stats & layout spacing ── */
+.dash-stats  { margin-bottom: 22px; }
+.dash-mid    { margin-bottom: 22px; }
+.dash-bottom { margin-bottom: 22px; }
+
+/* ── Card internal header ── */
+.dash-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.dash-card-header h3 {
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dash-see-all {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: color var(--duration), border-color var(--duration);
+}
+.dash-see-all:hover { color: var(--text); border-color: var(--border2); }
+
+/* ── Quick actions grid ── */
+.dash-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.dash-qa-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 8px;
+  border-radius: 11px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--duration) var(--ease),
+              border-color var(--duration),
+              box-shadow var(--duration);
+}
+.dash-qa-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border2);
+  box-shadow: var(--shadow-card);
+}
+
+.dash-qa-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* ── Recent searches list ── */
+.dash-recent-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dash-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  transition: border-color var(--duration);
+}
+.dash-recent-item:hover { border-color: var(--border2); }
+
+.dash-recent-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: rgba(0,229,176,.1);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.dash-recent-info { flex: 1; min-width: 0; }
+.dash-recent-med  { font-weight: 600; font-size: 0.86rem; }
+.dash-recent-loc  {
+  color: var(--text2);
+  font-size: 0.74rem;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+.dash-recent-loc i { color: var(--accent2); font-size: 0.65rem; }
+.dash-recent-ts    { color: var(--text3); font-size: 0.68rem; white-space: nowrap; }
+
+/* ── Top rated rows ── */
+.dash-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.dash-top-row:last-child { border-bottom: none; }
+
+.dash-top-rank {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.rank-1 { background: rgba(255,211,42,.12); color: #ffd32a; }
+.rank-2 { background: rgba(192,192,192,.12); color: #c0c0c0; }
+.rank-3 { background: rgba(205,127,50,.12);  color: #cd7f32; }
+
+.dash-top-info  { flex: 1; min-width: 0; }
+.dash-top-name  { font-weight: 600; font-size: 0.87rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dash-top-city  { color: var(--text2); font-size: 0.74rem; display: flex; align-items: center; gap: 3px; }
+.dash-top-city i { color: var(--accent); font-size: 0.65rem; }
+
+.dash-top-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.87rem;
+  color: var(--warn);
+  flex-shrink: 0;
+}
+.dash-top-rating i { font-size: 0.72rem; }
+
+/* ── Medicine chips ── */
+.dash-med-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Tips ── */
+.dash-tips { padding: 18px 22px; }
+
+.dash-tips-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.dash-tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text2);
+  font-size: 0.85rem;
+  margin-bottom: 7px;
+}
+.dash-tip-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(0,229,176,.1);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}

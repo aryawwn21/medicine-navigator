@@ -1,0 +1,85 @@
+/* ─────────────────────────────────────────
+   components/SearchBar/SearchBar.css
+   ───────────────────────────────────────── */
+
+.searchbar-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.searchbar-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchbar-ico {
+  position: absolute;
+  left: 13px;
+  color: var(--text3);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.searchbar-input {
+  width: 100%;
+  padding: 10px 36px 10px 37px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--duration), box-shadow var(--duration);
+}
+
+.searchbar-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 176, 0.08);
+}
+
+.searchbar-input::placeholder { color: var(--text3); }
+
+.searchbar-clear {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 4px;
+  transition: color var(--duration);
+}
+.searchbar-clear:hover { color: var(--text); }
+
+/* ── Dropdown ── */
+.searchbar-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  z-index: 300;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  list-style: none;
+  animation: fadeUp 0.15s var(--ease);
+}
+
+.searchbar-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--duration);
+}
+
+.searchbar-option i { color: var(--accent); font-size: 0.78rem; }
+.searchbar-option:hover { background: var(--bg3); }

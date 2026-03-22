@@ -1,0 +1,130 @@
+/* ─────────────────────────────────────────
+   pages/Directory/DirectoryPage.css
+   ───────────────────────────────────────── */
+
+.dir-page { max-width: 1300px; }
+
+/* ── Filter bar ── */
+.dir-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* search */
+.dir-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.dir-search-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.dir-clear-ico {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: color var(--duration);
+}
+.dir-clear-ico:hover { color: var(--text); }
+
+.dir-input {
+  width: 100%;
+  padding: 9px 34px 9px 34px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color var(--duration), box-shadow var(--duration);
+}
+.dir-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,229,176,.07);
+}
+.dir-input::placeholder { color: var(--text3); }
+
+.dir-select {
+  padding-left: 12px;
+  max-width: 170px;
+  cursor: pointer;
+  flex: none;
+  appearance: none;
+}
+
+/* sort buttons */
+.dir-sort-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.dir-sort-btn {
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration);
+  white-space: nowrap;
+}
+.dir-sort-btn:hover { color: var(--text); border-color: var(--border2); }
+.dir-sort-btn.active {
+  background: rgba(0,229,176,.09);
+  border-color: rgba(0,229,176,.38);
+  color: var(--accent);
+}
+
+/* ── City quick-filter row ── */
+.dir-city-row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dir-city-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration);
+  white-space: nowrap;
+}
+.dir-city-btn:hover { color: var(--text); border-color: var(--border2); }
+.dir-city-btn.active {
+  background: rgba(0,229,176,.09);
+  border-color: rgba(0,229,176,.38);
+  color: var(--accent);
+}
+
+/* ── Card grid ── */
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}

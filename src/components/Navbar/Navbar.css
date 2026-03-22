@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────
+   components/Navbar/Navbar.css
+   ───────────────────────────────────────── */
+
+.navbar {
+  height: var(--nav-h);
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  z-index: 100;
+  gap: 16px;
+}
+
+/* ── Left ── */
+.nb-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.nb-toggle {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  border-radius: 8px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color var(--duration), border-color var(--duration);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.nb-toggle:hover {
+  color: var(--accent);
+  border-color: rgba(0, 229, 176, 0.3);
+}
+
+.nb-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nb-logo-icon {
+  color: var(--accent);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.nb-page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Right ── */
+.nb-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Pill ── */
+.nb-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 0.75rem;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.nb-pill i {
+  color: var(--text3);
+  font-size: 0.72rem;
+}
+
+/* ── Compare pill ── */
+.nb-compare-pill {
+  border-color: rgba(59, 130, 246, 0.28);
+  color: var(--accent2);
+}
+
+.nb-compare-pill i {
+  color: var(--accent2);
+}
+
+/* ── Live indicator ── */
+.nb-live {
+  border-color: rgba(0, 229, 176, 0.2);
+}
+
+.nb-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease infinite;
+}
+
+/* ── User chip ── */
+.nb-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 11px 3px 3px;
+}
+
+.nb-chip-av {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.nb-chip-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+  .nb-pill:not(.nb-compare-pill):not(.nb-live) { display: none; }
+  .nb-chip-name { display: none; }
+}

@@ -1,0 +1,87 @@
+/* ─────────────────────────────────────────
+   components/StatBox/StatBox.css
+   ───────────────────────────────────────── */
+
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  cursor: default;
+}
+
+.stat-box:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+/* icon circle */
+.stat-box-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.stat-box-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-box-label {
+  color: var(--text2);
+  font-size: 0.8rem;
+}
+
+.stat-box-trend {
+  font-size: 0.72rem;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stat-box-trend.up   { color: var(--accent);  }
+.stat-box-trend.down { color: var(--danger);  }
+
+/* background glow blob */
+.stat-box-glow {
+  position: absolute;
+  right: -22px;
+  top: -22px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* ── Color variants ── */
+.stat-box-green .stat-box-icon { background: rgba(0, 229, 176, 0.12); color: var(--accent);  }
+.stat-box-green .stat-box-value { color: var(--text); }
+.stat-box-green .stat-box-glow  { background: var(--accent); }
+
+.stat-box-blue  .stat-box-icon { background: rgba(59, 130, 246, 0.12); color: var(--accent2); }
+.stat-box-blue  .stat-box-value { color: var(--text); }
+.stat-box-blue  .stat-box-glow  { background: var(--accent2); }
+
+.stat-box-purple .stat-box-icon { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
+.stat-box-purple .stat-box-value { color: var(--text); }
+.stat-box-purple .stat-box-glow  { background: #8b5cf6; }
+
+.stat-box-orange .stat-box-icon { background: rgba(245, 158, 11, 0.12); color: var(--warn); }
+.stat-box-orange .stat-box-value { color: var(--text); }
+.stat-box-orange .stat-box-glow  { background: var(--warn); }
+
+.stat-box-red   .stat-box-icon { background: rgba(244, 63, 94, 0.12); color: var(--danger); }
+.stat-box-red   .stat-box-value { color: var(--text); }
+.stat-box-red   .stat-box-glow  { background: var(--danger); }

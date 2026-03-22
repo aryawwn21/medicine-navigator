@@ -1,0 +1,182 @@
+/* ─────────────────────────────────────────
+   components/ShopCard/ShopCard.css
+   ───────────────────────────────────────── */
+
+/* shared btn helpers used only inside cards */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn-sm { padding: 5px 12px; font-size: 0.78rem; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #00c99a);
+  color: #080c14;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,229,176,0.3); }
+
+.btn-secondary {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border2);
+}
+.btn-secondary:hover { background: var(--bg3); }
+
+.btn-danger {
+  background: rgba(244,63,94,0.12);
+  color: var(--danger);
+  border: 1px solid rgba(244,63,94,0.25);
+}
+.btn-danger:hover { background: rgba(244,63,94,0.22); }
+
+.btn-blue {
+  background: rgba(59,130,246,0.12);
+  color: var(--accent2);
+  border: 1px solid rgba(59,130,246,0.25);
+}
+.btn-blue:hover { background: rgba(59,130,246,0.22); }
+
+/* ── Card shell ── */
+.shop-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--duration) var(--ease),
+              transform      var(--duration) var(--ease),
+              box-shadow     var(--duration) var(--ease);
+}
+
+.shop-card:hover {
+  border-color: rgba(0, 229, 176, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+/* ── Rank badge ── */
+.sc-rank {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(0, 229, 176, 0.1);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: 'Syne', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Header ── */
+.sc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sc-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  padding-right: 30px;   /* keep clear of rank badge */
+}
+
+.sc-city {
+  color: var(--text2);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sc-city i {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+
+/* ── Fav button ── */
+.sc-fav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text3);
+  transition: color var(--duration), transform var(--duration);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.sc-fav-btn:hover       { color: var(--danger); transform: scale(1.15); }
+.sc-fav-btn.active      { color: var(--danger); }
+
+/* ── Meta row ── */
+.sc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.sc-meta span {
+  color: var(--text2);
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sc-meta i { color: var(--accent); font-size: 0.72rem; }
+.sc-dist   { color: var(--accent2); font-weight: 600; }
+
+/* ── Price ── */
+.sc-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 8px 0 6px;
+}
+
+.sc-price small {
+  font-size: 0.78rem;
+  color: var(--text2);
+  font-weight: 400;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── All medicines list ── */
+.sc-all-meds {
+  font-size: 0.72rem;
+  color: var(--text3);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* ── Actions ── */
+.sc-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}

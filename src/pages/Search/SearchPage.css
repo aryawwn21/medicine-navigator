@@ -1,0 +1,203 @@
+/* ─────────────────────────────────────────
+   pages/Search/SearchPage.css
+   ───────────────────────────────────────── */
+
+.search-page { max-width: 1100px; }
+
+/* ── Search panel ── */
+.sp-panel { margin-bottom: 26px; }
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sp-field { display: flex; flex-direction: column; gap: 5px; }
+
+.sp-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sp-label i { color: var(--accent); font-size: 0.72rem; }
+
+/* shared input box used for city & radius */
+.sp-input-wrap { position: relative; }
+.sp-ico {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.sp-input {
+  width: 100%;
+  padding: 10px 14px 10px 37px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--duration), box-shadow var(--duration);
+  appearance: none;
+}
+.sp-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,229,176,.08);
+}
+.sp-input::placeholder { color: var(--text3); }
+
+/* radius select has no left icon */
+select.sp-input { padding-left: 13px; cursor: pointer; }
+
+/* ── Quick chips row ── */
+.sp-quick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.sp-quick-label {
+  font-size: 0.77rem;
+  color: var(--text2);
+}
+
+/* ── Action buttons ── */
+.sp-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.sp-search-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), #00c99a);
+  color: #080c14;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration);
+}
+.sp-search-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0,229,176,.32);
+}
+.sp-search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sp-clear-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 20px;
+  border: 1px solid var(--border2);
+  border-radius: 11px;
+  background: var(--card2);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration);
+}
+.sp-clear-btn:hover { background: var(--bg3); }
+
+/* ── Results header ── */
+.sp-results { margin-top: 4px; }
+
+.sp-res-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sp-res-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sp-res-desc { color: var(--text2); font-size: 0.88rem; }
+.sp-res-desc strong { color: var(--text); }
+
+/* ── Sort row ── */
+.sp-sort-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.sp-sort-label { color: var(--text2); font-size: 0.8rem; }
+
+.sp-sort-btn {
+  padding: 4px 13px;
+  border-radius: 20px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration);
+}
+.sp-sort-btn:hover { color: var(--text); border-color: var(--border2); }
+.sp-sort-btn.active {
+  background: rgba(0,229,176,.09);
+  border-color: rgba(0,229,176,.38);
+  color: var(--accent);
+}
+
+/* ── Cards grid ── */
+.sp-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+/* ── Idle state ── */
+.sp-idle { text-align: center; padding: 60px 20px; }
+.sp-idle-icon {
+  font-size: 4rem;
+  color: var(--text3);
+  margin-bottom: 18px;
+  animation: float 4s ease-in-out infinite;
+}
+.sp-idle h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; margin-bottom: 8px; }
+.sp-idle p  { color: var(--text2); margin-bottom: 24px; }
+
+.sp-city-chips { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+.sp-city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 15px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+}
+.sp-city-chip i { color: var(--accent); font-size: 0.75rem; }
+.sp-city-chip:hover {
+  border-color: rgba(0,229,176,.3);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .sp-grid { grid-template-columns: 1fr; }
+}
